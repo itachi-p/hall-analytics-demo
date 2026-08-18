@@ -23,4 +23,15 @@ class Machine extends Model
     {
         return $this->hasMany(DailyResult::class);
     }
+
+    /** 台が存在する島番号一覧（昇順）。 */
+    public static function islandNumbers(): array
+    {
+        return static::query()
+            ->select('island_number')
+            ->distinct()
+            ->orderBy('island_number')
+            ->pluck('island_number')
+            ->all();
+    }
 }
