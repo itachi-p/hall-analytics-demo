@@ -1,5 +1,7 @@
 # hall-analytics-demo
 
+[![Tests](https://github.com/itachi-p/hall-analytics-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/itachi-p/hall-analytics-demo/actions/workflows/tests.yml)
+
 > **Work in progress** — 設計・実装ともに進行中です。
 
 ## これは何か

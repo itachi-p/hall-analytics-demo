@@ -86,7 +86,9 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DB_URL'),
+            // Render等のPaaSは接続文字列をDATABASE_URLという名前で渡してくることが多いため、
+            // Laravel標準のDB_URLが未設定ならDATABASE_URLにフォールバックする。
+            'url' => env('DB_URL', env('DATABASE_URL')),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'laravel'),
