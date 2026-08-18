@@ -52,27 +52,27 @@
 
 ## 会員管理：貯玉とポイントのスコープ非対称
 
-### 貯玉（store スコープ）
+### 貯玉（`ball_savings` テーブル、店舗スコープ）
 
 - 遊技後に残った玉を店舗口座に預ける仕組み
 - **貯めた店舗でしか引き出せない**
-- テーブル設計上は `store_id` を必ず持つ
+- `member_id` + `store_id` の組で一意。同じ会員でも店舗ごとに残高が独立する
 
-### ポイント（corporation スコープ）
+### ポイント（`point_transactions` テーブル、法人スコープ）
 
 - 来店・遊技・交換などで付与される
 - **系列店舗を横断して利用できる**
-- テーブル設計上は `store_id` を持たない（法人に紐づく）
+- `member_id` のみに紐づき、`store_id` を持たない
 
 ### このスコープ非対称がテーブル設計に直結する
 
 ```
-members            (corporation_id)
-  └─ stored_balls  (store_id, member_id)   ← 店舗スコープ
-  └─ points        (corporation_id, member_id) ← 法人スコープ
+members               (store_id)
+  └─ ball_savings       (member_id, store_id)  ← 店舗スコープ
+  └─ point_transactions (member_id)             ← 法人スコープ（store_idを持たない）
 ```
 
-会員はどの系列店でも同一IDで認識されるが、貯玉残高は店舗ごとに独立する。
+会員は `members.store_id` で所属店舗を持つが、貯玉残高は `ball_savings` が `member_id` + `store_id` の組で店舗ごとに独立して保持する。ポイントは `point_transactions` が `member_id` のみで管理するため、店舗をまたいで利用できる。
 
 ### 再プレイ
 

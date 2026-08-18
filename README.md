@@ -49,7 +49,7 @@ Renderの無料インスタンスを使用しているため、しばらくア�
 
 「玉がたくさん出た」という日常的な感覚は出玉率が高いことを指しますが、収支としては店側の赤字方向です。この符号の反転は取り違えやすく、実装・テストの両方で明示的に扱っています（`ballDifference()` のコメント、および `tests/Unit/BallMetricsTest.php` の回帰テストを参照）。
 
-より詳しい用語整理は [docs/domain-knowledge.md](docs/domain-knowledge.md) を参照（一部、実装確定前の検討メモを含みます）。
+より詳しい用語整理は [docs/domain-knowledge.md](docs/domain-knowledge.md) を参照。
 
 ## 貯玉とポイントのスコープの違い
 
