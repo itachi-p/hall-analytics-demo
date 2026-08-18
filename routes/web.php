@@ -14,4 +14,4 @@ Route::post('/results/hall-import-simulation', [HallImportSimulationController::
 Route::get('/machines', [MachinesController::class, 'index'])->name('machines.index');
 Route::get('/members', [MembersController::class, 'index'])->name('members.index');
 Route::get('/replay', [ReplayController::class, 'create'])->name('replay.create');
-Route::post('/replay', [ReplayController::class, 'store'])->name('replay.store');
+Route::post('/replay', [ReplayController::class, 'store'])->middleware('throttle:10,1')->name('replay.store');
