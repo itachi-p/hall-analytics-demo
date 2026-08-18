@@ -89,9 +89,13 @@ Warp の Claude Code セッションで：
 !git add -A && git commit -m "chore: initialize Laravel project with Neon (PostgreSQL) connection"
 ```
 
+### 実績との差分
+
+Neonのプロジェクト作成時、Cloudflareの検証で一時的に詰まった。最終的にDirect connection（プーラー無し）の接続文字列に切り替えて解決した。
+
 ---
 
-## フェーズ2：ドメインモデル
+## フェーズ2：ドメインモデル ✅ 完了
 
 ### 2-1. Claude Code への指示（そのまま貼る）
 
@@ -158,7 +162,7 @@ App\Models\DailyResult::first()->payout_rate;  // 出玉率が出るか
 
 ---
 
-## フェーズ3：画面
+## フェーズ3：画面 ✅ 完了
 
 ### 3-1. Claude Code への指示
 
@@ -204,9 +208,13 @@ App\Models\DailyResult::first()->payout_rate;  // 出玉率が出るか
 !git add -A && git commit -m "feat: implement statistics dashboard and member replay screens"
 ```
 
+### 実績との差分
+
+当初案通り4画面（/results, /machines, /members, /replay）をすべて実装した（手順書には「余裕がなければ画面を最小限にする」という想定もあったが、削減の必要はなかった）。
+
 ---
 
-## フェーズ4：C#基幹システム連携のモック
+## フェーズ4：C#基幹システム連携のモック ✅ 完了
 
 これは「基幹(C#)とWeb(PHP)の境界を理解している」ことを示すための部分。C#は書かない。
 
@@ -252,7 +260,7 @@ App\Models\DailyResult::first()->payout_rate;  // 出玉率が出るか
 
 ---
 
-## フェーズ5：テスト（今回の最重要パート）
+## フェーズ5：テスト（今回の最重要パート） ✅ 完了
 
 「ちゃんとしたテスト」に必要な要素は次の5つ。これを満たす形で書かせる。
 
@@ -309,9 +317,13 @@ App\Models\DailyResult::first()->payout_rate;  // 出玉率が出るか
 !git add -A && git commit -m "test: add boundary-value tests for ball metrics and replay rules with CI"
 ```
 
+### 実績との差分
+
+`/** @test */` アノテーションはPHPUnit 12では認識されず（実機で `No tests found` になることを確認）、同等の `#[Test]` 属性に変更した。
+
 ---
 
-## フェーズ6：Render デプロイ
+## フェーズ6：Render デプロイ ✅ 完了
 
 ### 6-1. GitHub に push
 
@@ -389,9 +401,13 @@ php artisan db:seed --force
 !git add -A && git commit -m "build: add Dockerfile and Render deployment configuration"
 ```
 
+### 実績との差分
+
+RenderにDockerfileをpushし忘れた状態で初回デプロイを試み、失敗した。また、Neonの無料枠がプロジェクト1つ分しかなく、ローカル開発環境とRender本番環境が同一のDBを共有する構成になっていることが判明した。Render無料プランはShellアクセスに対応していないため、シーディングはローカル環境から本番DBへ接続して行う運用とした。
+
 ---
 
-## フェーズ7：README（面談で最初に見られる場所）
+## フェーズ7：README（面談で最初に見られる場所） ✅ 完了
 
 ### Claude Code への指示
 
@@ -415,6 +431,10 @@ php artisan db:seed --force
 !git add -A && git commit -m "docs: add README with domain notes and testing rationale"
 !git push
 ```
+
+### 実績との差分
+
+docs/deploy-render.mdの「RenderのShellでdb:seedを実行する」という記述が、Render無料プランの制約と矛盾していたため修正した。docs/domain-knowledge.mdとdocs/technical-decisions.mdには実装と食い違う記述（corporation_id/stored_ballsのテーブル名等）が一部残存しているが、今回は注記のみで未修正のまま残している。
 
 ---
 
