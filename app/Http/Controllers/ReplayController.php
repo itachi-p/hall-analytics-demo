@@ -88,6 +88,7 @@ final class ReplayController extends Controller
             'requestedBalls' => $result->requestedBalls,
             'feeBalls' => $result->feeBalls,
             'paidOutBalls' => $result->paidOutBalls,
+            'remainingBallSavingBalance' => $ballSaving->refresh()->balance,
         ]);
     }
 }

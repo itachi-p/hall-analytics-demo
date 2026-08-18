@@ -171,15 +171,31 @@ class DatabaseSeeder extends Seeder
         foreach ($memberIds as $memberId) {
             $transactionCount = random_int(2, 5);
 
-            for ($i = 0; $i < $transactionCount; $i++) {
-                $type = fake()->randomElement(['earn', 'redeem']);
+            // 発生日時を古い順に並べ、redeemはその時点までのearn累計（残高）を超えない範囲でのみ生成する
+            $occurredAtList = collect(range(1, $transactionCount))
+                ->map(fn () => $now->subDays(random_int(0, 30))->subMinutes(random_int(0, 1440)))
+                ->sortBy(fn (CarbonImmutable $date) => $date->getTimestamp())
+                ->values();
+
+            $balance = 0;
+
+            foreach ($occurredAtList as $occurredAt) {
+                $type = ($balance > 0 && fake()->boolean(40)) ? 'redeem' : 'earn';
+
+                if ($type === 'earn') {
+                    $amount = random_int(10, 200);
+                    $balance += $amount;
+                } else {
+                    $amount = random_int(1, min(500, $balance));
+                    $balance -= $amount;
+                }
 
                 $rows[] = [
                     'member_id' => $memberId,
                     'type' => $type,
-                    'amount' => $type === 'earn' ? random_int(10, 200) : random_int(50, 500),
+                    'amount' => $amount,
                     'reason' => fake()->randomElement($reasons[$type]),
-                    'occurred_at' => $now->subDays(random_int(0, 30))->subMinutes(random_int(0, 1440)),
+                    'occurred_at' => $occurredAt,
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];

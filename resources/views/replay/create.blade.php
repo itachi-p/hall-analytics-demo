@@ -13,7 +13,8 @@
             <ul class="text-sm mt-2 space-y-1">
                 <li>要求玉数: {{ number_format($success['requestedBalls']) }} 玉</li>
                 <li>手数料控除: {{ number_format($success['feeBalls']) }} 玉</li>
-                <li class="font-semibold">払出玉数: {{ number_format($success['paidOutBalls']) }} 玉</li>
+                <li class="font-semibold">払出玉数（手数料控除後にお渡しする玉数）: {{ number_format($success['paidOutBalls']) }} 玉</li>
+                <li class="font-semibold">控除後の貯玉残高（{{ $success['storeName'] }}）: {{ number_format($success['remainingBallSavingBalance']) }} 玉</li>
             </ul>
         </div>
     @endif
