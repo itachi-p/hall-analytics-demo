@@ -1,0 +1,30 @@
+# 秘密情報・環境依存ファイル
+.env
+.env.*
+
+# ビルド時にDockerfile内でcomposer install/npmを実行するため、ホスト側の成果物は持ち込まない
+vendor
+node_modules
+
+# バージョン管理・CI関連
+.git
+.github
+.gitignore
+.gitattributes
+
+# ドキュメント・開発補助（実行時には不要）
+docs
+tests
+*.md
+.editorconfig
+.npmrc
+
+# OS・エディタ由来のゴミファイル
+.DS_Store
+
+# ローカル開発時に生成される一時ファイル
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/testing/*
+storage/framework/views/*
