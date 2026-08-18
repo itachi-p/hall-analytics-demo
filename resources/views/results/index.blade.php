@@ -5,6 +5,38 @@
 @section('content')
     <h1 class="text-xl font-bold mb-4">台別日次成績一覧</h1>
 
+    @if (session('hallImportResult'))
+        @php $importResult = session('hallImportResult'); @endphp
+        <div class="bg-blue-50 border border-blue-300 text-blue-900 rounded-lg p-4 mb-6">
+            <p class="font-semibold mb-1">基幹システムからのデータ取込（シミュレーション）が完了しました</p>
+            <ul class="text-sm mt-1 space-y-0.5">
+                <li>取込件数: {{ number_format($importResult['importedCount']) }} 件</li>
+                <li>スキップ件数（変更なし）: {{ number_format($importResult['skippedCount']) }} 件</li>
+                <li>エラー件数: {{ number_format($importResult['errorCount']) }} 件</li>
+            </ul>
+            @if (! empty($importResult['errors']))
+                <ul class="text-sm mt-2 space-y-0.5 text-blue-800">
+                    @foreach ($importResult['errors'] as $error)
+                        <li>・{{ $error['label'] }}: {{ $error['reason'] }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+    @endif
+
+    <div class="bg-white rounded-lg shadow p-4 mb-6 flex flex-wrap items-center gap-4">
+        <form method="POST" action="{{ route('results.hall-import-simulation') }}">
+            @csrf
+            <button type="submit" class="bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-indigo-500">
+                基幹システムからデータ取込（シミュレーション）
+            </button>
+        </form>
+        <p class="text-xs text-slate-500 max-w-md">
+            ※ これはデモ用のシミュレーションです。実案件では基幹システム(C#)が出力したファイルを
+            <code class="bg-slate-100 px-1 rounded">php artisan hall:import</code> で取り込む想定です。
+        </p>
+    </div>
+
     <form method="GET" action="{{ route('results.index') }}" class="bg-white rounded-lg shadow p-4 mb-6 flex flex-wrap items-end gap-4">
         <div>
             <label for="date" class="block text-sm text-slate-600 mb-1">営業日</label>
