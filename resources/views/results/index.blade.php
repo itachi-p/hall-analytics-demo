@@ -28,7 +28,7 @@
         <form method="POST" action="{{ route('results.hall-import-simulation') }}">
             @csrf
             <button type="submit" class="bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-indigo-500">
-                基幹システムからデータ取込（シミュレーション）
+                基幹システムからデータ取込<br>（シミュレーション）
             </button>
         </form>
         <p class="text-xs text-slate-500 max-w-md">
